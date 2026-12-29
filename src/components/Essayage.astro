@@ -1,0 +1,383 @@
+---
+// « L'essayage avec Natacha » : la cliente compose sa demande, le portant se remplit,
+// et la demande part par e-mail à la boutique (worker/index.js). Rien n'est enregistré.
+// Un lien portant data-envie="…" ailleurs dans la page raccourcit le parcours : tailles, moment, coordonnées.
+import { lien, boutique, exceptions } from '../data/site';
+const fermes = Object.entries(exceptions).filter(([, p]) => !p.length).map(([j]) => j);
+---
+<section id="rendez-vous" class="essayage">
+  <div class="cadre essayage__corps">
+    <div class="essayage__texte">
+      <h2>L’essayage avec Natacha</h2>
+      <p class="grand">Vous dites ce qui vous ferait plaisir. Natacha prépare votre cabine avant votre arrivée.</p>
+      <ol>
+        <li>Vous choisissez un moment, y compris le midi ou le lundi matin.</li>
+        <li>Natacha vous rappelle pour confirmer et noter vos envies.</li>
+        <li>Votre sélection vous attend, à votre taille. Vous essayez, sans obligation d’achat.</li>
+      </ol>
+      <figure class="portant">
+        <img src={lien('/photos/essayage.webp')} alt="Quatre femmes en tenues noires de soirée sur les marches du kiosque, devant l’hôtel de ville" width="1100" height="1650" loading="lazy" />
+        <div class="portant__dessin" aria-hidden="true" hidden>
+      <svg viewBox="0 0 400 420" class="portant__svg">
+        <defs>
+          <pattern id="motif" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect width="10" height="10" fill="#eef1ec" />
+            <rect width="4" height="10" fill="#111" />
+          </pattern>
+        </defs>
+        <rect x="20" y="40" width="360" height="6" rx="3" fill="#111" />
+        <rect x="26" y="40" width="4" height="360" fill="#111" />
+        <rect x="370" y="40" width="4" height="360" fill="#111" />
+        <rect x="10" y="398" width="380" height="4" fill="#111" />
+        <g class="portant__pieces"></g>
+      </svg>
+        </div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+    </div>
+
+    <div class="essayage__demande">
+      <form class="etapes" action={lien('/api/essayage')} method="post" novalidate data-tel={boutique.telephone} data-fermes={fermes.join(',')}>
+        <div class="etapes__progression" aria-hidden="true"><span></span></div>
+        <p class="etapes__compteur" aria-live="polite">Étape 1 sur 6</p>
+        <p class="etapes__envie" hidden>Votre envie : <b></b> <button type="button">Changer</button></p>
+        <input type="hidden" name="envie" />
+        <label class="piege" aria-hidden="true">Ne pas remplir <input type="text" name="site" tabindex="-1" autocomplete="off" /></label>
+
+      <fieldset class="etape" data-etape="1">
+        <legend>Pour quelle occasion ?</legend>
+        <div class="choix">
+          <label><input type="radio" name="occasion" value="Tous les jours" /><span>Tous les jours</span></label>
+          <label><input type="radio" name="occasion" value="Le travail" /><span>Le travail</span></label>
+          <label><input type="radio" name="occasion" value="Une soirée, une fête" /><span>Une soirée, une fête</span></label>
+          <label><input type="radio" name="occasion" value="Une cérémonie" /><span>Une cérémonie</span></label>
+          <label class="choix--large"><input type="radio" name="occasion" value="C’est pour offrir" /><span>C’est pour offrir<small>Natacha vous aide à choisir</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="2" hidden>
+        <legend>Qu’est-ce qu’on vous prépare ?<small>Plusieurs choix possibles</small></legend>
+        <div class="choix">
+          <label><input type="checkbox" name="pieces" value="haut" data-libelle="Un haut" /><span>Un haut</span></label>
+          <label><input type="checkbox" name="pieces" value="bas" data-libelle="Un pantalon ou un jean" /><span>Un pantalon, un jean</span></label>
+          <label><input type="checkbox" name="pieces" value="robe" data-libelle="Une robe" /><span>Une robe</span></label>
+          <label><input type="checkbox" name="pieces" value="veste" data-libelle="Une veste ou un manteau" /><span>Une veste, un manteau</span></label>
+          <label><input type="checkbox" name="pieces" value="sac" data-libelle="Un sac" /><span>Un sac</span></label>
+          <label><input type="checkbox" name="pieces" value="chaussures" data-libelle="Des chaussures" /><span>Des chaussures</span></label>
+          <label><input type="checkbox" name="pieces" value="accessoire" data-libelle="Un accessoire" /><span>Un accessoire</span></label>
+          <label><input type="checkbox" name="pieces" value="surprise" data-libelle="Surprenez-moi" /><span>Surprenez-moi</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="3" hidden>
+        <legend>Plutôt quelles couleurs ?</legend>
+        <div class="choix">
+          <label><input type="radio" name="couleurs" value="neutres" data-libelle="Noir et neutres" /><span><i class="pastille pastille--neutres"></i>Noir et neutres</span></label>
+          <label><input type="radio" name="couleurs" value="vives" data-libelle="Couleurs franches" /><span><i class="pastille pastille--vives"></i>Couleurs franches</span></label>
+          <label><input type="radio" name="couleurs" value="motifs" data-libelle="Imprimés et motifs" /><span><i class="pastille pastille--motifs"></i>Imprimés, motifs</span></label>
+          <label><input type="radio" name="couleurs" value="natacha" data-libelle="Je laisse Natacha choisir" /><span><i class="pastille pastille--natacha"></i>Natacha choisit</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="4" hidden>
+        <legend>Vos tailles</legend>
+        <div class="champs">
+          <label>Taille de vêtement
+            <select name="taille">
+              <option value="">Je ne sais pas</option>
+              <option>XS / 34</option><option>S / 36</option><option>M / 38</option><option>L / 40</option><option>XL / 42</option><option>XXL / 44</option><option>46 et plus</option>
+            </select>
+          </label>
+          <label>Pointure
+            <select name="pointure">
+              <option value="">Pas de chaussures</option>
+              <option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option>
+            </select>
+          </label>
+          <label class="champs--large">Un budget en tête ? <small>(facultatif)</small>
+            <select name="budget">
+              <option value="">Je préfère en parler en boutique</option>
+              <option>Moins de 150 €</option><option>De 150 à 300 €</option><option>Plus de 300 €</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="5" hidden>
+        <legend>Quand passez-vous ?</legend>
+        <div class="champs">
+          <label class="champs--large">Le jour
+            <input type="date" name="jour" required />
+          </label>
+        </div>
+        <div class="choix choix--compact">
+          <label><input type="radio" name="moment" value="Le matin" /><span>Le matin</span></label>
+          <label><input type="radio" name="moment" value="Le midi (sur rendez-vous)" /><span>Le midi<small>sur rendez-vous</small></span></label>
+          <label><input type="radio" name="moment" value="L’après-midi" /><span>L’après-midi</span></label>
+          <label><input type="radio" name="moment" value="L’after du jeudi, 19h à 21h" data-after /><span>L’after<small>le jeudi, 19h à 21h, 50 €</small></span></label>
+        </div>
+        <p class="etape__note">La boutique est fermée le dimanche. Le midi et le lundi matin, Natacha vous ouvre sur rendez-vous : elle vous confirme le créneau.</p>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="6" hidden>
+        <legend>À qui Natacha confirme-t-elle ?</legend>
+        <div class="champs">
+          <label>Prénom <input type="text" name="prenom" autocomplete="given-name" required maxlength="60" /></label>
+          <label>Téléphone <input type="tel" name="telephone" autocomplete="tel" inputmode="tel" maxlength="20" required /></label>
+          <label class="champs--large">Un détail à ajouter ? <small>(facultatif)</small>
+            <textarea name="message" rows="2" maxlength="600" placeholder="Une pièce vue sur Instagram, une couleur à éviter…"></textarea>
+          </label>
+        </div>
+        <p class="etape__note">Votre numéro sert uniquement à confirmer ce rendez-vous, sans obligation d’achat. <a href={lien('/politique-rgpd/')}>Politique RGPD</a></p>
+      </fieldset>
+
+
+        <p class="etapes__erreur" role="alert"></p>
+        <div class="etapes__boutons">
+          <button type="button" class="btn btn--filet" data-action="retour">Retour</button>
+          <button type="submit" class="btn">Continuer</button>
+        </div>
+        <button type="button" class="etapes__court" data-action="court">Plus simple : Natacha me rappelle</button>
+        <noscript><p class="etape__note">Ce formulaire a besoin de JavaScript. Appelez-nous au {boutique.telephone}.</p></noscript>
+      </form>
+      <div class="merci" hidden tabindex="-1">
+        <h3>Merci, c’est noté</h3>
+        <p>Natacha vous rappelle pour confirmer votre essayage. À très vite, au {boutique.adresse}.</p>
+        <button type="button" class="btn btn--filet">Faire une autre demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const section = document.getElementById('rendez-vous');
+    const form = section.querySelector('form');
+    const merci = section.querySelector('.merci');
+    const q = (s) => section.querySelector(s);
+    const etapes = [...form.querySelectorAll('[data-etape]')];
+    const erreur = q('.etapes__erreur');
+    const btnRetour = q('[data-action="retour"]');
+    const btnCourt = q('[data-action="court"]');
+    const btnSuite = form.querySelector('[type="submit"]');
+    const dessin = q('.portant__dessin'), photo = q('.portant img'), legende = q('.portant figcaption');
+    const pieces = q('.portant__pieces');
+    const COMPLET = [1, 2, 3, 4, 5, 6];
+    let parcours = COMPLET, position = 0;
+
+    const champJour = form.elements.jour;
+    const paris = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' });
+    champJour.min = paris.format(new Date());
+    champJour.max = paris.format(new Date(Date.now() + 120 * 86400000));
+
+    const palettes = {
+      neutres: ['#111111', '#d8cdc1', '#8b7765'],
+      vives: ['#8c2f39', '#6b1526', '#e9a23b'],
+      motifs: ['url(#motif)', '#111111', '#8c2f39'],
+      natacha: ['#dfe6db', '#111111', '#b8956f'],
+      '': ['#cfc6bf', '#111111', '#9c8f86'],
+    };
+    const crochet = (x) => `<path d="M${x} 46 v10 q0 6 -6 6" fill="none" stroke="#111" stroke-width="2.5"/><path d="M${x - 34} 92 L${x} 62 L${x + 34} 92" fill="none" stroke="#111" stroke-width="2.5"/>`;
+    const formes = {
+      haut: { x: 0, dessin: (c) => `<path d="M-34 92 L-22 84 Q0 96 22 84 L34 92 L46 128 L32 134 L28 116 L28 190 L-28 190 L-28 116 L-32 134 L-46 128 Z" fill="${c[0]}"/>` },
+      bas: { x: 0, dessin: (c) => `<rect x="-30" y="86" width="60" height="6" fill="#111"/><path d="M-28 92 L28 92 L34 300 L8 300 L0 150 L-8 300 L-34 300 Z" fill="${c[1]}"/>` },
+      robe: { x: 0, dessin: (c) => `<path d="M-20 88 Q0 100 20 88 L26 140 L54 300 L-54 300 L-26 140 Z" fill="${c[0]}"/><path d="M-26 140 L26 140" stroke="#111" stroke-width="3"/>` },
+      veste: { x: 0, dessin: (c) => `<path d="M-36 92 L-12 84 L0 140 L12 84 L36 92 L50 150 L44 260 L-44 260 L-50 150 Z" fill="${c[2]}"/><path d="M0 140 L0 260" stroke="rgba(0,0,0,.35)" stroke-width="2"/><circle cx="-6" cy="170" r="3" fill="#111"/><circle cx="-6" cy="200" r="3" fill="#111"/>` },
+      accessoire: { x: 0, dessin: (c) => `<path d="M-16 90 Q0 110 16 90 L22 220 L8 214 L4 120 L-4 120 L-8 214 L-22 220 Z" fill="${c[0] === 'url(#motif)' ? 'url(#motif)' : c[2]}"/>` },
+      surprise: { x: 0, dessin: () => `<rect x="-34" y="96" width="68" height="70" fill="#8c2f39"/><rect x="-4" y="96" width="8" height="70" fill="#111"/><rect x="-34" y="126" width="68" height="8" fill="#111"/><text x="0" y="200" text-anchor="middle" font-family="serif" font-style="italic" font-size="22" fill="#111">surprise</text>` },
+    };
+    const sac = (c) => `<g transform="translate(0,0)"><path d="M300 330 q20 -40 40 0" fill="none" stroke="#111" stroke-width="4"/><rect x="290" y="330" width="60" height="44" rx="4" fill="${c[1] === '#111111' ? '#111' : c[1]}"/><rect x="314" y="344" width="12" height="6" fill="#d4af37"/></g>`;
+    const chaussures = (c) => `<path d="M60 396 L60 360 L74 360 L76 384 L104 390 L104 398 Z" fill="${c[1] === '#111111' ? '#111' : c[1]}"/><path d="M110 396 L110 360 L124 360 L126 384 L154 390 L154 398 Z" fill="${c[1] === '#111111' ? '#111' : c[1]}"/>`;
+
+
+    const coche = (nom) => form.querySelector(`[name="${nom}"]:checked`);
+    const valeur = (nom) => coche(nom)?.value ?? '';
+    const coches = (nom) => [...form.querySelectorAll(`[name="${nom}"]:checked`)];
+
+    function dessiner() {
+      const c = palettes[valeur('couleurs')] ?? palettes[''];
+      const choisies = coches('pieces').map((i) => i.value);
+      // La photo laisse place au portant dès qu'une pièce est choisie.
+      dessin.hidden = !choisies.length;
+      photo.hidden = Boolean(choisies.length);
+      const surCintre = choisies.filter((p) => formes[p]);
+      const largeur = surCintre.length > 3 ? 240 : 200;
+      const pas = surCintre.length > 1 ? largeur / (surCintre.length - 1) : 0;
+      let svg = '';
+      surCintre.forEach((p, i) => {
+        const x = surCintre.length === 1 ? 200 : 200 - largeur / 2 + i * pas;
+        const echelle = surCintre.length > 3 ? 0.72 : surCintre.length > 2 ? 0.85 : 1;
+        svg += `<g class="piece" transform="translate(${x},0) scale(${echelle}) translate(0,${(46 * (1 - echelle)) / echelle})">${crochet(0)}${formes[p].dessin(c)}</g>`;
+      });
+      if (choisies.includes('sac')) svg += sac(c);
+      if (choisies.includes('chaussures')) svg += chaussures(c);
+      pieces.innerHTML = svg;
+      legende.textContent = choisies.length ? 'Votre portant : ' + coches('pieces').map((i) => i.dataset.libelle.toLowerCase()).join(', ') : '';
+    }
+
+    function valider(n) {
+      if (n === 1 && !valeur('occasion')) return 'Choisissez une occasion.';
+      if (n === 2 && !coches('pieces').length) return 'Choisissez au moins une pièce.';
+      if (n === 3 && !valeur('couleurs')) return 'Choisissez une ambiance de couleurs.';
+      if (n === 5) {
+        const j = champJour.value, d = j && new Date(j + 'T12:00Z').getUTCDay();
+        if (!j) return 'Indiquez le jour de votre passage.';
+        if (j < champJour.min) return 'Ce jour est déjà passé.';
+        if (j > champJour.max) return 'Choisissez une date dans les quatre prochains mois.';
+        if (d === 0) return 'La boutique est fermée le dimanche : choisissez un autre jour.';
+        if (form.dataset.fermes.split(',').includes(j)) return 'La boutique est fermée ce jour-là : choisissez une autre date.';
+        if (!valeur('moment')) return 'Choisissez un moment de la journée.';
+        if (coche('moment').hasAttribute('data-after') && d !== 4) return 'L’after a lieu le jeudi : choisissez un jeudi.';
+      }
+      if (n === 6) {
+        if (!form.elements.prenom.value.trim()) return 'Indiquez votre prénom.';
+        if (!/^(\+33|0033|0)[1-9]\d{8}$/.test(form.elements.telephone.value.replace(/[\s.\-()]/g, ''))) return 'Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.';
+      }
+      return '';
+    }
+
+    function afficher(i, focus) {
+      position = i;
+      const n = parcours[i], dernier = i === parcours.length - 1;
+      etapes.forEach((e) => (e.hidden = Number(e.dataset.etape) !== n));
+      q('.etapes__compteur').textContent = parcours.length > 1 ? `Étape ${i + 1} sur ${parcours.length}` : 'Natacha vous rappelle';
+      q('.etapes__progression span').style.width = `${((i + 1) / parcours.length) * 100}%`;
+      btnRetour.hidden = i === 0 && parcours.length === COMPLET.length;
+      btnSuite.textContent = dernier ? 'Réserver mon essayage' : 'Continuer';
+      btnCourt.hidden = dernier;
+      erreur.textContent = '';
+      const envie = form.elements.envie.value;
+      q('.etapes__envie').hidden = !envie;
+      q('.etapes__envie b').textContent = envie;
+      if (focus) {
+        const l = etapes.find((e) => Number(e.dataset.etape) === n).querySelector('legend');
+        l.tabIndex = -1; l.focus({ preventScroll: true });
+      }
+    }
+
+    // Seules les étapes parcourues partent : une réponse abandonnée en route ne brouille pas la demande.
+    function demande() {
+      const f = (nom) => form.elements[nom].value.trim();
+      const vue = (n) => parcours.includes(n);
+      return {
+        envie: f('envie'),
+        occasion: vue(1) ? valeur('occasion') : '',
+        pieces: vue(2) ? coches('pieces').map((i) => i.dataset.libelle).join(', ') : '',
+        couleurs: vue(3) ? coche('couleurs')?.dataset.libelle ?? '' : '',
+        taille: vue(4) ? f('taille') : '',
+        pointure: vue(4) ? f('pointure') : '',
+        budget: vue(4) ? f('budget') : '',
+        jour: vue(5) ? champJour.value : '',
+        moment: vue(5) ? valeur('moment') : '',
+        prenom: f('prenom'), telephone: f('telephone'), message: f('message'), site: f('site'),
+      };
+    }
+
+    async function envoyer() {
+      btnSuite.disabled = true;
+      btnSuite.textContent = 'Envoi en cours…';
+      try {
+        const rep = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(demande()) });
+        if (!rep.ok) throw new Error(String(rep.status));
+        form.hidden = true; merci.hidden = false; merci.focus();
+      } catch {
+        erreur.style.visibility = '';
+        erreur.textContent = `L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au ${form.dataset.tel}.`;
+        btnSuite.textContent = 'Réserver mon essayage';
+      }
+      btnSuite.disabled = false;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (btnSuite.disabled) return;
+      const souci = valider(parcours[position]);
+      if (souci) { erreur.textContent = souci; erreur.style.visibility = ''; return; }
+      position < parcours.length - 1 ? afficher(position + 1, true) : envoyer();
+    });
+    btnRetour.addEventListener('click', () => {
+      if (position > 0) return afficher(position - 1, true);
+      form.elements.envie.value = ''; parcours = COMPLET; afficher(0, true);
+    });
+    btnCourt.addEventListener('click', () => { parcours = [6]; afficher(0, true); });
+    q('.etapes__envie button').addEventListener('click', () => { form.elements.envie.value = ''; parcours = COMPLET; afficher(0, true); });
+    merci.querySelector('button').addEventListener('click', () => {
+      form.reset(); form.elements.envie.value = ''; parcours = COMPLET;
+      form.hidden = false; merci.hidden = true; dessiner(); afficher(0, true);
+    });
+    // Masqué sans libérer la place : sinon le bouton se déplace pendant l'appui et le clic se perd.
+    form.addEventListener('change', () => { erreur.style.visibility = 'hidden'; dessiner(); });
+
+    document.addEventListener('click', (e) => {
+      const lien = e.target.closest('[data-envie]');
+      if (!lien) return;
+      form.hidden = false; merci.hidden = true;
+      form.elements.envie.value = lien.dataset.envie;
+      parcours = lien.dataset.moment === 'after' ? [5, 6] : [4, 5, 6];
+      const after = form.querySelector('[data-after]');
+      after.checked = lien.dataset.moment === 'after';
+      afficher(0);
+    });
+
+    dessiner();
+    afficher(0);
+  })();
+</script>
+
+<style>
+  .essayage { background: var(--sauge); }
+  .essayage__corps { padding-block: 88px; display: flex; flex-wrap: wrap; gap: 48px 72px; }
+  .essayage__texte { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .essayage ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 14px; }
+  .essayage__demande { flex: 1 1 380px; min-width: 0; }
+  .portant { margin: 0; }
+  .portant img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 34%; }
+  .portant__dessin { background: #fff; padding: 20px; }
+  .portant__svg { display: block; width: 100%; height: auto; max-height: 420px; }
+  .portant__svg :global(.piece) { animation: arrive .45s ease both; }
+  @keyframes arrive { from { opacity: 0; } }
+  .portant figcaption { padding-top: 12px; }
+  .portant figcaption:empty { display: none; }
+
+  .etapes, .merci { background: #fff; padding: clamp(24px, 4vw, 40px); }
+  .merci { display: flex; flex-direction: column; align-items: start; gap: 16px; }
+  .merci h3 { font-size: 30px; }
+  .etapes__progression { height: 3px; background: #dfe4dc; margin-bottom: 16px; }
+  .etapes__progression span { display: block; height: 100%; width: 0; background: var(--sapin); transition: width .3s; }
+  .etapes__compteur { color: var(--gris); margin-bottom: 12px; }
+  .etapes__envie { background: var(--sauge); padding: 12px 14px; margin-bottom: 20px; }
+  .etapes__envie b { font-weight: 600; }
+  .etapes__envie button, .etapes__court { border: 0; background: none; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
+  .etapes__envie button { margin-left: 8px; }
+  .etapes__court { display: block; margin: 16px auto 0; min-height: 44px; }
+  .etape { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .etape legend { font: 400 25px/1.3 var(--titre); margin-bottom: 18px; padding: 0; }
+  .etape legend:focus { outline: none; }
+  .etape legend small { display: block; font: 400 16px/1.4 var(--sans); color: var(--gris); margin-top: 6px; }
+  .choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .choix--compact { margin-top: 16px; }
+  .choix--large, .champs--large { grid-column: 1 / -1; }
+  .choix label { position: relative; cursor: pointer; }
+  .choix input { position: absolute; opacity: 0; }
+  .choix span { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 56px; padding: 10px 14px; border: 1px solid var(--trait); line-height: 1.3; }
+  .choix span small { font-size: 15px; color: var(--gris); }
+  .choix label:hover span { border-color: var(--sapin); }
+  .choix input:checked + span { border-color: var(--sapin); background: var(--sauge); box-shadow: inset 0 0 0 1px var(--sapin); }
+  .choix input:focus-visible + span { outline: 3px solid #6f8f63; outline-offset: 2px; }
+  .pastille { width: 44px; height: 12px; margin-bottom: 6px; border: 1px solid rgb(0 0 0 / .2); }
+  .pastille--neutres { background: linear-gradient(90deg, #111 33%, #d8cdc1 33% 66%, #8b7765 66%); }
+  .pastille--vives { background: linear-gradient(90deg, #8c2f39 33%, #1f6b4f 33% 66%, #e9a23b 66%); }
+  .pastille--motifs { background: repeating-linear-gradient(55deg, #111 0 3px, #eef1ec 3px 7px); }
+  .pastille--natacha { background: linear-gradient(90deg, #dfe6db 33%, #111 33% 66%, #b8956f 66%); }
+  .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .champs label { display: flex; flex-direction: column; gap: 8px; font-weight: 500; min-width: 0; }
+  .champs small { font-size: 15px; font-weight: 400; color: var(--gris); }
+  .champs input, .champs select, .champs textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: 1px solid #6f756c; border-radius: 0; background: #fff; color: var(--encre); font: inherit; font-weight: 400; }
+  .etape__note { margin-top: 16px; font-size: 16px; color: var(--gris); }
+  .etapes__erreur { min-height: 1.55em; margin-top: 14px; color: #9b1c1c; font-weight: 500; }
+  .etapes__boutons { display: flex; gap: 12px; margin-top: 8px; }
+  .etapes__boutons [type='submit'] { flex: 1; padding: 0 16px; }
+  .etapes__boutons [data-action='retour'] { padding: 0 18px; }
+  @media (max-width: 420px) { .champs { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .portant__svg :global(.piece) { animation: none; } }
+</style>

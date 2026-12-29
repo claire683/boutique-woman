@@ -1,0 +1,56 @@
+---
+import { lien, boutique, ouvertures, exceptions } from '../data/site';
+---
+<section id="accueil" class="cadre une">
+  <div class="une__texte">
+    <p class="une__etat" id="etat" hidden data-ouvertures={JSON.stringify(ouvertures)} data-exceptions={JSON.stringify(exceptions)}><span></span><b></b></p>
+    <h1>Votre prochaine tenue vous attend en boutique</h1>
+    <p class="grand">woman, 100 % Liu-Jo à Belfort. Dites à Natacha ce que vous cherchez : elle prépare une sélection à votre taille, vous n’avez plus qu’à l’essayer.</p>
+    <div class="une__actions">
+      <a class="btn btn--blanc" href="#rendez-vous">Réserver mon essayage</a>
+      <a class="une__lien" href={boutique.itineraire} target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+  </div>
+  <img src={lien('/photos/vitrine.webp')} width="1300" height="1950" fetchpriority="high" alt="Femme brune à lunettes en long manteau chocolat, pull jacquard et pantalon kaki, devant la vitrine de la boutique woman" />
+</section>
+
+<script>
+  // « Ouvert jusqu'à 19h » : calculé à l'heure de Belfort, jours particuliers compris.
+  const el = document.getElementById('etat')!;
+  const semaine: Record<string, number[][]> = JSON.parse(el.dataset.ouvertures!);
+  const exceptions: Record<string, number[][]> = JSON.parse(el.dataset.exceptions!);
+  const jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const heure = (m: number) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
+  const plages = (jour: Date) => exceptions[jour.toISOString().slice(0, 10)] ?? semaine[jour.getUTCDay()];
+
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const jour = new Date(`${p.year}-${p.month}-${p.day}T00:00:00Z`);
+  const maintenant = Number(p.hour) * 60 + Number(p.minute);
+
+  let texte = '';
+  const enCours = plages(jour).find(([a, b]) => maintenant >= a && maintenant < b);
+  if (enCours) texte = `Ouvert jusqu’à ${heure(enCours[1])}`;
+  for (let i = 0; !texte && i < 8; i++) {
+    const d = new Date(jour.getTime() + i * 86400000);
+    const suite = plages(d).find(([a]) => i > 0 || a > maintenant);
+    if (suite) texte = `Fermé, ouvre ${i === 0 ? '' : i === 1 ? 'demain ' : jours[d.getUTCDay()] + ' '}à ${heure(suite[0])}`;
+  }
+  el.querySelector('b')!.textContent = texte;
+  el.classList.toggle('ouvert', Boolean(enCours));
+  el.hidden = !texte;
+  // La story « C'est ouvert aujourd'hui » ne s'affiche que les jours d'ouverture.
+  if (plages(jour).length) document.querySelector<HTMLElement>('[data-story-ouvert]')?.removeAttribute('hidden');
+</script>
+
+<style>
+  .une { padding-bottom: 72px; display: flex; flex-wrap: wrap-reverse; align-items: stretch; }
+  .une__texte { flex: 1 1 340px; min-width: 0; background: var(--sapin); color: #fff; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .une__etat { display: flex; align-items: center; gap: 10px; }
+  .une__etat b { font-weight: 500; }
+  .une__etat span { width: 10px; height: 10px; border-radius: 50%; background: #d9b26a; }
+  .une__etat.ouvert span { background: #8fd17a; }
+  .une__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .une__lien { display: inline-flex; align-items: center; min-height: 48px; color: #fff; text-underline-offset: 5px; }
+  .une__lien:hover { color: var(--sauge); }
+  .une img { flex: 1 1 340px; min-width: 0; width: 100%; height: clamp(380px, 58vw, 700px); object-fit: cover; object-position: 50% 12%; }
+</style>

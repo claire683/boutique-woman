@@ -1,25 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import { boutique } from '../data/site';
 ---
-<Base titre="Mentions légales | Woman Belfort" indexer={false}>
-  <article class="wrap legal">
+<Base titre="Mentions légales | woman, Belfort" description="Mentions légales du site de la boutique woman à Belfort." indexer={false}>
+  <article class="cadre legal">
     <h1>Mentions légales</h1>
     <h2>Éditeur du site</h2>
-    <p>Le présent site, accessible à l'adresse www.boutique-woman.fr, est édité par la société SOTHO, société à responsabilité limitée (SARL) au capital de 10 000 €, dont le siège social est situé au 1 Place de la Commune de Paris, 90000 Belfort.</p>
-    <p>SIREN : 933 156 382 · RCS Belfort B 933 156 382 · TVA intracommunautaire : FR75933156382<br />E-mail : <a href="mailto:contact@boutique-woman.fr">contact@boutique-woman.fr</a></p>
-    <p>Directrice de la publication : Madame Natacha Sommer.</p>
+    <p>Le présent site internet, accessible à l’adresse www.boutique-woman.fr, est édité par la société SOTHO, société à responsabilité limitée (SARL) au capital de 10 000 €, dont le siège social est situé au 1 Place de la Commune de Paris, 90000 Belfort.</p>
+    <p>SIREN : 933 156 382<br />RCS : Belfort B 933 156 382<br />TVA intracommunautaire : FR75933156382<br />Téléphone : <a href={boutique.telephoneLien}>{boutique.telephone}</a><br />E-mail : <a href={`mailto:${boutique.email}`}>{boutique.email}</a></p>
+    <p>La directrice de la publication est Madame Natacha SOMMER.</p>
     <h2>Hébergement</h2>
-    <!-- À METTRE À JOUR selon l'hébergeur retenu pour la version Astro -->
-    <p>Le site est hébergé par la société OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Site web : www.ovhcloud.com</p>
+    <p>Le site est hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Site web : www.cloudflare.com</p>
     <p>Le site a été conçu et réalisé par <a href="https://www.enbasdechezmoi.fr/">En bas de chez moi</a>.</p>
     <h2>Propriété intellectuelle</h2>
-    <p>L'ensemble de ce site (structure, textes, logos, photographies) relève de la législation française et internationale sur le droit d'auteur et la propriété intellectuelle. Tous les droits de reproduction sont réservés. Toute reproduction, représentation ou diffusion, en tout ou partie, du contenu de ce site sur quelque support ou par quelque procédé que ce soit est interdite, sauf autorisation expresse de la directrice de la publication.</p>
-    <p>Liu Jo est une marque déposée de Liu Jo S.p.A.</p>
+    <p>L’ensemble de ce site (structure, textes, logos, photographies) relève de la législation française et internationale sur le droit d’auteur et la propriété intellectuelle. Tous les droits de reproduction sont réservés. Toute reproduction, représentation ou diffusion, en tout ou partie, du contenu de ce site sur quelque support ou par quelque procédé que ce soit est interdite, sauf autorisation expresse de la directrice de la publication.</p>
+    <p>Les vêtements qui s’assemblent dans la partie « pièce par pièce » de l’accueil sont des illustrations générées par IA. La photo de la tenue portée est réelle.</p>
   </article>
 </Base>
-
 <style>
-  .legal { max-width: 46rem; padding-block: 4rem 6rem; }
-  .legal h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 2rem; }
-  .legal h2 { font-size: 1.6rem; margin: 2.4rem 0 0.8rem; color: var(--bordeaux); }
+  .legal { max-width: 800px; padding-block: 40px 88px; }
+  .legal h1 { margin-bottom: 32px; }
+  .legal h2 { font-size: 26px; margin: 36px 0 12px; }
+  .legal p, .legal ul { margin: 0 0 14px; }
 </style>

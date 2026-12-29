@@ -1,81 +1,74 @@
 // Toutes les informations de la boutique au même endroit.
 // Pour changer un horaire, un texte ou une photo : c'est ici.
 
-/**
- * Photos : pour l'instant elles sont lues sur l'ancien site WordPress.
- * Avant de couper WordPress, lancer `npm run images` (copie tout dans public/images)
- * puis passer IMAGES_LOCALES à true.
- */
-export const IMAGES_LOCALES = false || import.meta.env.PUBLIC_IMAGES_LOCALES === 'true';
-const DISTANT = 'https://www.boutique-woman.fr/wp-content/uploads/';
-/** Préfixe les liens internes avec le dossier du site (utile sur le site de dev) */
+/** Préfixe les liens internes avec le dossier du site (utile si le site n'est pas à la racine) */
 export const lien = (chemin: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + chemin;
-export const img = (chemin: string) => (IMAGES_LOCALES ? lien('/images/') + chemin + '.webp' : DISTANT + chemin);
+const photo = (nom: string) => lien(`/photos/${nom}`);
 
 export const boutique = {
-  nom: 'Woman',
-  accroche: 'Votre boutique 100 % Liu Jo à Belfort',
-  adresse: '36 Faubourg des Ancêtres',
-  ville: '90000 Belfort',
+  nom: 'woman',
+  adresse: '36 faubourg des Ancêtres',
+  codePostal: '90000',
+  ville: 'Belfort',
   telephone: '09 53 12 61 74',
   telephoneLien: 'tel:+33953126174',
+  whatsapp: '33616104439',
   email: 'contact@boutique-woman.fr',
   instagram: 'https://www.instagram.com/woman.belfort/',
   facebook: 'https://www.facebook.com/p/Boutique-Woman-61566639387705/',
-  itineraire:
-    'https://www.google.com/maps/dir/?api=1&destination=Woman+Liu+Jo+36+Faubourg+des+Anc%C3%AAtres+90000+Belfort',
-  avisGoogle:
-    'https://www.google.com/maps/search/?api=1&query=Woman+Liu+Jo+36+Faubourg+des+Anc%C3%AAtres+Belfort',
+  itineraire: 'https://www.google.com/maps/dir/?api=1&destination=Woman+36+Faubourg+des+Anc%C3%AAtres+90000+Belfort',
 };
 
-// Horaires officiels (bio Instagram, novembre 2026)
+export const navigation = [
+  { ancre: 'semaine', texte: 'Cette semaine' },
+  { ancre: 'defile', texte: 'Le défilé' },
+  { ancre: 'rendez-vous', texte: 'L’essayage' },
+  { ancre: 'after', texte: 'L’after' },
+  { ancre: 'venir', texte: 'Venir' },
+];
+
 export const horaires = [
-  { jour: 'Lundi', heures: '14 h à 19 h' },
-  { jour: 'Mardi au samedi', heures: '10 h à 12 h 30 et 14 h à 19 h' },
-  { jour: 'Dimanche', heures: 'Fermé' },
+  { jour: 'Lundi', heures: ['14h à 19h'] },
+  { jour: 'Mardi au samedi', heures: ['10h à 12h30', '14h à 19h'] },
+  { jour: 'Dimanche', heures: ['Fermé'] },
 ];
 
-// Données structurées Google (jours au format schema.org)
-export const horairesSchema = [
-  { dayOfWeek: ['Monday'], opens: '14:00', closes: '19:00' },
-  { dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '10:00', closes: '12:30' },
-  { dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '14:00', closes: '19:00' },
-];
-
-export const hero = {
-  photo: img('2026/07/F04A0625.jpeg'),
-  alt: 'Des femmes de Belfort habillées en Liu Jo posent ensemble devant la boutique Woman',
+// Pour la pastille « Ouvert jusqu'à » : par jour (0 = dimanche), en minutes depuis minuit.
+const semaine = [[600, 750], [840, 1140]];
+export const ouvertures: Record<number, number[][]> = { 0: [], 1: [[840, 1140]], 2: semaine, 3: semaine, 4: semaine, 5: semaine, 6: semaine };
+// Journées particulières : date au format AAAA-MM-JJ, [] = fermé.
+export const exceptions: Record<string, number[][]> = {
+  '2026-12-31': [[600, 750], [840, 1020]],
+  '2027-01-01': [],
 };
 
-// Série « Bonjour Woman » et femmes qui posent pour la boutique
-export const bonjourWoman = [
-  { src: img('2026/04/F04A6537-scaled-e1775482294684.jpg'), alt: 'Trois femmes en tenues claires Liu Jo, sourire aux lèvres' },
-  { src: img('2026/10/DSC_2305-scaled.png'), alt: 'Cliente en tenue Liu Jo devant une porte en bois' },
-  { src: img('2026/10/Emma-2.png'), alt: 'Emma en manteau sombre, assise sur un muret' },
-  { src: img('2026/10/WhatsApp-Image-2026-09-28-at-06.21.54-5.jpeg'), alt: 'Deux amies en pull blanc et manteau noir' },
-  { src: img('2026/11/WhatsApp-Image-2026-10-08-at-17.22.13.jpeg'), alt: 'Portrait en manteau de fausse fourrure sur fond rouge' },
-  { src: img('2026/10/DSC_2303-scaled.png'), alt: 'Veste bleu marine et chemise blanche' },
-  { src: img('2026/11/WhatsApp-Image-2026-11-02-at-14.43.05.jpeg'), alt: 'Photo en noir et blanc, jambes et escarpins sur une voiture ancienne' },
+// Bandeau des soldes : il apparaît et disparaît seul. Avant le début, il annonce ; pendant, il invite à venir.
+export const soldes = { annonce: '2026-12-28', debut: '2027-01-06', fin: '2027-02-09', titre: 'Soldes d’hiver', dateLisible: 'mercredi 6 janvier' };
+
+export const stories = [
+  { src: photo('story-6.webp'), alt: 'Femme en fausse fourrure et bottes hautes, haltères en main' },
+  { src: photo('story-7.webp'), alt: 'Femme en tailleur pantalon gris et bleu, sac à la main' },
+  { src: photo('story-1.webp'), alt: 'Trois femmes en manteaux d’hiver rient devant les remparts de Belfort' },
+  { src: photo('story-2.webp'), alt: 'Trois femmes en manteaux et pantalons larges, sacs noirs à la main' },
+  { src: photo('story-3.webp'), alt: 'Femme en gilet de fausse fourrure et robe longue fleurie' },
+  { src: photo('story-4.webp'), alt: 'Femme souriante à lunettes, manteau chocolat et pull jacquard, devant la boutique' },
+  { src: photo('story-5.webp'), alt: 'Trois femmes complices en robes noires de soirée' },
+];
+export const storyOuvert = { src: photo('ouvert.webp'), alt: 'C’est ouvert aujourd’hui chez woman' };
+
+// « Cette semaine en boutique » : les coups de cœur de Natacha
+export const semaineEnBoutique = [
+  { nom: 'Le manteau rouge', photo: photo('piece-1.webp'), cadrage: '50% 60%', alt: 'Femme souriante en long manteau rouge, écharpe rouge et bottes noires' },
+  { nom: 'Le tailleur pantalon gris et marine', photo: photo('piece-2.webp'), cadrage: '50% 50%', alt: 'Femme brune en tailleur pantalon gris et marine, manteau sur l’épaule' },
+  { nom: 'Le blazer vert émeraude', photo: photo('piece-3.webp'), cadrage: '50% 60%', alt: 'Femme souriante en blazer vert émeraude et pantalon noir, grand sac kaki à la main' },
+  { nom: 'Le sac en tweed', photo: photo('piece-4.webp'), cadrage: '50% 50%', alt: 'Sac en tweed gris à chaîne porté sur un manteau rouge' },
 ];
 
-// Photos supplémentaires pour la mise en page magazine
-export const magazine = {
-  pleinePage: { src: img('2026/04/F04A6537-scaled-e1775482294684.jpg'), alt: 'Trois femmes en tenues claires Liu Jo, sourire aux lèvres' },
-  noirEtBlanc: { src: img('2026/11/WhatsApp-Image-2026-11-02-at-14.43.04-2.jpeg'), alt: 'Portrait en noir et blanc à côté d’une voiture ancienne' },
-  kiosque: { src: img('2026/11/kiosque_WOMAN_couvertures1.png'), alt: 'Les couvertures du kiosque Woman en vitrine' },
-  vitrine: { src: img('2015/01/woman-14.jpg'), alt: 'La vitrine de la boutique Woman, Faubourg des Ancêtres' },
-  emma: { src: img('2026/10/Emma-1.png'), alt: 'Emma en tenue Liu Jo dans la rue' },
-  duo: { src: img('2026/10/DSC_2301-scaled.png'), alt: 'Escarpin Liu Jo bleu contre une porte en bois' },
-};
-
-// Le look de l'ouverture : une tenue réellement portée, et ses pièces
+// « Pièce par pièce » : une tenue réellement portée. Positions en % de la photo.
 export const look = {
-  // Photo locale (WebP) quand IMAGES_LOCALES, sinon l'originale
-  photo: { src: img('2026/10/DSC_2303-scaled.png'), alt: 'Une femme de Belfort porte une veste courte marine, un pantalon flare, une pochette blanche et des escarpins bleus devant une porte en bois' },
-  gros: { src: img('2026/10/DSC_2305-scaled.png'), alt: 'Gros plan sur la veste à surpiqûres et la pochette blanche' },
-  detail: { src: img('2026/10/DSC_2301-scaled.png'), alt: 'Détail des escarpins bleus en daim' },
-  // Positions en % de la photo (x de gauche à droite, y de haut en bas)
-  // Positions en % de la photo (x de gauche à droite, y de haut en bas).
+  photo: { src: photo('look/photo.webp'), alt: 'Une femme de Belfort porte une veste courte marine, un pantalon flare, une pochette blanche et des escarpins bleus devant une porte en bois' },
+  gros: { src: photo('look/gros.webp'), alt: 'Gros plan sur la veste à surpiqûres et la pochette blanche' },
+  detail: { src: photo('look/detail.webp'), alt: 'Détail des escarpins bleus en daim' },
   pieces: [
     { id: 'veste', nom: 'Veste courte à surpiqûres', x: 68, y: 29 },
     { id: 'top', nom: 'Top blanc', x: 59, y: 34 },
@@ -85,37 +78,22 @@ export const look = {
   ],
 };
 
-// Le défilé de la saison : séance « Bonjour Woman » (fond retiré automatiquement à la publication)
-const seance = (n: string) => img(`2026/10/WhatsApp-Image-2026-09-28-at-06.21.${n}.jpeg`);
-/** Version détourée (fond transparent) d'une photo, générée à la publication */
-export const detoure = (chemin: string) => (IMAGES_LOCALES ? chemin.replace(/\.webp$/, '.detoure.webp') : chemin);
+// Le défilé de la saison : silhouettes détourées et pièces de la séance « Bonjour woman »
+const silhouette = (n: string) => photo(`defile/look-${n}.webp`);
+const piece = (n: string) => photo(`defile/piece-${n}.webp`);
 export const defile = [
-  { nom: 'Le tailleur pied-de-poule', silhouette: seance('51-6'),
-    pieces: [{ nom: 'Cabas logo', photo: seance('51-7') }, { nom: 'Besace en daim', photo: seance('51-1') }, { nom: 'Bottines en daim', photo: seance('51-8') }] },
-  { nom: 'La petite robe noire', silhouette: seance('53-5'),
-    pieces: [{ nom: 'Sac pailleté', photo: seance('53-6') }, { nom: 'Escarpins pailletés', photo: seance('53-7') }] },
-  { nom: 'Le pull rouge', silhouette: seance('53-2'),
-    pieces: [{ nom: 'Bottines rouges', photo: seance('53-4') }, { nom: 'Sac porté épaule', photo: seance('53-3') }] },
-  { nom: 'Le bleu nuit', silhouette: seance('54-3'),
-    pieces: [{ nom: 'Sac matelassé marine', photo: seance('54-2') }, { nom: 'Escarpins en daim bleu', photo: seance('54-1') }] },
-  { nom: 'Le blanc d\u2019hiver', silhouette: seance('52'),
-    pieces: [{ nom: 'Sac en fourrure', photo: seance('52-5') }, { nom: 'Escarpins nude', photo: seance('53-1') }] },
-  { nom: 'Fleurs et fourrure', silhouette: seance('50-1'),
-    pieces: [{ nom: 'Pochette en fourrure', photo: seance('50-3') }, { nom: 'Bottines western', photo: seance('52-1') }] },
-];
-
-export const collections = [
-  { nom: 'Prêt-à-porter', photo: img('2026/11/tenue-grise-1.png'), alt: 'Tenue grise Liu Jo portée en ville' },
-  { nom: 'Jeans', photo: img('2026/11/jeanfourrure2.png'), alt: 'Jean et pull jacquard Liu Jo' },
-  { nom: 'Maroquinerie', photo: img('2026/11/1-1.png'), alt: 'Sac Liu Jo tenu à la main' },
-  { nom: 'Chaussures', photo: img('2026/11/3-1.png'), alt: 'Bottine Liu Jo en cuir marron' },
-  { nom: 'Couture', photo: img('2026/11/2.png'), alt: 'Tenue Liu Jo portée dans un escalier' },
-  { nom: 'Accessoires', photo: img('2026/11/ceinture.png'), alt: 'Ceinture logo Liu Jo' },
+  { nom: 'Le tailleur pied-de-poule', silhouette: silhouette('51-6'), pieces: [{ nom: 'Cabas logo', photo: piece('51-7') }, { nom: 'Besace en daim', photo: piece('51-1') }, { nom: 'Bottines en daim', photo: piece('51-8') }] },
+  { nom: 'La petite robe noire', silhouette: silhouette('53-5'), pieces: [{ nom: 'Sac pailleté', photo: piece('53-6') }, { nom: 'Escarpins pailletés', photo: piece('53-7') }] },
+  { nom: 'Le pull rouge', silhouette: silhouette('53-2'), pieces: [{ nom: 'Bottines rouges', photo: piece('53-4') }, { nom: 'Sac porté épaule', photo: piece('53-3') }] },
+  { nom: 'Le bleu nuit', silhouette: silhouette('54-3'), pieces: [{ nom: 'Sac matelassé marine', photo: piece('54-2') }, { nom: 'Escarpins en daim bleu', photo: piece('54-1') }] },
+  { nom: 'Le blanc d’hiver', silhouette: silhouette('52'), pieces: [{ nom: 'Sac en fourrure', photo: piece('52-5') }, { nom: 'Escarpins nude', photo: piece('53-1') }] },
+  { nom: 'Fleurs et fourrure', silhouette: silhouette('50-1'), pieces: [{ nom: 'Pochette en fourrure', photo: piece('50-3') }, { nom: 'Bottines western', photo: piece('52-1') }] },
 ];
 
 export const avis = [
-  { texte: 'La gérante est disponible, accueillante et de très bon conseil. On sent qu’elle prend le temps d’accompagner ses clientes pour trouver ce qui leur correspond vraiment.', auteur: 'Emilie C.' },
-  { texte: 'Super accueil et conseils. Rare de nos jours et tellement agréable. La collection est superbe.', auteur: 'Jeanne P.' },
-  { texte: 'Une boutique incontournable à Belfort où l’on revient avec plaisir.', auteur: 'Alexandra M.' },
-  { texte: 'Accueillante et à l’écoute. Je vous conseille de pousser la porte pour vous faire plaisir 😉', auteur: 'Cel P.' },
+  { texte: 'La gérante est disponible, accueillante et de très bon conseil.', auteur: 'Emilie' },
+  { texte: 'Une boutique incontournable à Belfort où l’on revient avec plaisir.', auteur: 'Alexandra' },
+  { texte: 'Le magasin est agréable et on s’y sent tout de suite bien.', auteur: 'Sandrine' },
 ];
+
+export const questions = ['Avez-vous ma taille ?', 'Puis-je passer ce midi ?', 'Pouvez-vous me conseiller une tenue ?', 'Je cherche une idée cadeau'];

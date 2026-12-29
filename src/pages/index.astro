@@ -1,241 +1,171 @@
 ---
 import Base from '../layouts/Base.astro';
-import Tenue from '../components/Tenue.astro';
-import HeroLook from '../components/HeroLook.astro';
+import Ouverture from '../components/Ouverture.astro';
+import Bonjour from '../components/Bonjour.astro';
+import Video from '../components/Video.astro';
+import Look from '../components/Look.astro';
 import Defile from '../components/Defile.astro';
-import { boutique, horaires, hero, bonjourWoman, collections, avis, magazine } from '../data/site';
-// Codes inspirés de liujo.com : blanc, noir, capitales grasses, photos bord à bord
-const [pap, jeans, maro, chaussures, couture, accessoires] = collections;
-const duo = [pap, maro];
-const quatre = [jeans, chaussures, couture, accessoires];
-const portraits = [magazine.noirEtBlanc, bonjourWoman[2], bonjourWoman[3], bonjourWoman[4], bonjourWoman[6]];
+import Essayage from '../components/Essayage.astro';
+import Questions from '../components/Questions.astro';
+import { lien, boutique, horaires, avis, semaineEnBoutique, soldes } from '../data/site';
 ---
-<Base>
-  <!-- OUVERTURE ANIMÉE : le look porté -->
-  <HeroLook />
+<Base titre="woman, boutique 100 % Liu-Jo à Belfort" description="Prêt-à-porter, sacs et chaussures Liu-Jo au 36 faubourg des Ancêtres à Belfort. Réservez votre essayage : Natacha prépare une sélection à votre taille.">
+  <Ouverture />
+  <Bonjour />
 
-  <!-- LA PHOTO DE GROUPE -->
-  <section class="ouverture">
-    <img src={hero.photo} alt={hero.alt} width="1600" height="1100" fetchpriority="high" />
-    <div class="ouverture__texte">
-      <h2 class="ouverture__titre">Chez Woman,<br />on prend le temps</h2>
-      <p>Boutique 100 % Liu&nbsp;Jo · Belfort</p>
-      <div class="actions">
-        <a class="filet filet--blanc" href="#essayage">Préparer mon essayage</a>
-        <a class="filet filet--blanc" href={boutique.instagram} target="_blank" rel="noopener">Voir les nouveautés</a>
+  <section id="belfort" class="cadre belfort">
+    <div class="belfort__texte">
+      <h2 class="t1">Fières d’être à Belfort</h2>
+      <p class="grand">Ici, on danse dans la rue et on réveille la Place d’Armes. En boutique, c’est la même énergie : on rit, on essaye, on ose.</p>
+      <button type="button" class="btn" data-questions>Écrire à la boutique</button>
+    </div>
+    <div class="belfort__videos">
+      <figure><Video nom="dirty" titre="Notre Dirty Dancing, en pleine rue" /><figcaption>Notre Dirty Dancing, en pleine rue</figcaption></figure>
+      <figure><Video nom="armes" titre="Réveil de la Place d’Armes" /><figcaption>Réveil de la Place d’Armes</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="semaine" class="cadre semaine">
+    <div class="tete">
+      <h2>Cette semaine en boutique</h2>
+      <p>Quatre coups de cœur de Natacha, à voir et à essayer sur place.</p>
+    </div>
+    <div class="semaine__grille">
+      {semaineEnBoutique.map((s) => (
+        <article>
+          <img src={s.photo} alt={s.alt} width="900" height="1200" loading="lazy" style={`object-position:${s.cadrage}`} />
+          <h3>{s.nom}</h3>
+          <a class="btn btn--filet" href="#rendez-vous" data-envie={s.nom}>Je veux l’essayer</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="soldes sombre" hidden data-annonce={soldes.annonce} data-debut={soldes.debut} data-fin={soldes.fin}>
+    <div class="cadre">
+      <div data-avant>
+        <h2>{soldes.titre}, dès le {soldes.dateLisible}</h2>
+        <p>Venez repérer vos pièces et essayer votre taille avant le jour J.</p>
+      </div>
+      <div data-pendant>
+        <h2>{soldes.titre}, c’est maintenant</h2>
+        <p>Dites-nous votre taille : Natacha met de côté ce qui vous ira.</p>
+      </div>
+      <a class="btn btn--filet" href="#rendez-vous" data-envie="Repérer mes pièces pour les soldes">Préparer ma visite</a>
+    </div>
+  </section>
+
+  <Defile />
+  <Look />
+  <Essayage />
+
+  <section id="after" class="after sombre">
+    <div class="after__cadre">
+      <img src={lien('/photos/after.webp')} alt="Deux amies en robes noires de soirée éclatent de rire" width="1200" height="1600" loading="lazy" />
+      <div class="after__texte">
+        <h2 class="t1">L’after, la boutique rien que pour vous</h2>
+        <p class="grand">Le jeudi, de 19h à 21h, on ferme la porte et on monte le son. Vous venez seule ou avec vos amies. Vous essayez tout ce qui vous fait envie, Natacha vous conseille.</p>
+        <p class="after__prix">50 €, jusqu’à trois personnes, sur réservation</p>
+        <a class="btn btn--blanc" href="#rendez-vous" data-envie="L’after du jeudi, de 19h à 21h" data-moment="after">Réserver mon after</a>
       </div>
     </div>
   </section>
 
-  <!-- DEUX COLLECTIONS BORD À BORD -->
-  <section id="vestiaire" aria-label="Collections">
-    <ul class="duo">
-      {duo.map((c) => (
-        <li class="tuile tuile--grande">
-          <img src={c.photo} alt={c.alt} loading="lazy" width="900" height="1100" />
-          <div class="tuile__legende">
-            <h2>{c.nom}</h2>
-            <a class="filet filet--blanc" href={boutique.instagram} target="_blank" rel="noopener">Découvrir</a>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <ul class="quatre">
-      {quatre.map((c) => (
-        <li class="tuile">
-          <img src={c.photo} alt={c.alt} loading="lazy" width="600" height="800" />
-          <div class="tuile__legende"><h2>{c.nom}</h2></div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- LE DÉFILÉ DE LA SAISON -->
-  <Defile />
-
-  <!-- PRÉPARER MON ESSAYAGE (idée « composer ma tenue ») -->
-  <Tenue />
-
-  <!-- ELLES PORTENT WOMAN -->
-  <section id="bonjour" class="portraits">
-    <div class="ligne-titre">
-      <h2>Elles portent Woman</h2>
-      <p>Pas de mannequins : des femmes de Belfort, de tous les âges et de toutes les morphologies. Chaque matin, l'une d'elles vous dit bonjour sur Instagram.</p>
-    </div>
-    <ul class="cinq">
-      {portraits.map((p) => (
-        <li class="tuile">
-          <img src={p.src} alt={p.alt} loading="lazy" width="600" height="900" />
-          <div class="tuile__legende tuile__legende--petite">Bonjour Woman</div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- 8 SECONDES -->
-  <section class="bandeau-texte">
-    <p class="sur">Chaque mardi sur Instagram</p>
-    <h2>8 secondes chez Woman</h2>
-    <p>Une pièce, une idée, huit secondes. Et la question qu'on adore vous poser : « Je vous la garde&nbsp;? »</p>
-    <a class="filet" href={boutique.instagram} target="_blank" rel="noopener">Suivre @woman.belfort</a>
-  </section>
-
-  <!-- LA BOUTIQUE -->
-  <section id="histoire" class="boutique">
-    <div class="boutique__photo">
-      <img src={magazine.vitrine.src} alt={magazine.vitrine.alt} loading="lazy" width="900" height="1100" />
-    </div>
-    <div class="boutique__texte">
-      <p class="sur">La boutique</p>
-      <h2>Au Faubourg des Ancêtres depuis 2007</h2>
-      <p>
-        En 2007, Woman ouvre ses portes au Faubourg des Ancêtres. En octobre 2024, Natacha reprend la boutique
-        et la consacre entièrement à Liu&nbsp;Jo.
-      </p>
-      <p>
-        Un dressing immense dans lequel puiser la ou les pièces qui vous permettront de vous sentir toujours plus belle.
-        Chez Woman, on prend le temps, on partage et on se fait plaisir.
-      </p>
-      <blockquote>« On aime vous habiller, partager le café ou l'apéro, papoter et échanger avec vous toutes. »<cite>Natacha</cite></blockquote>
-    </div>
-  </section>
-
-  <!-- AVIS -->
-  <section class="avis">
-    <div class="ligne-titre">
-      <h2>Elles en parlent</h2>
-      <a class="filet" href={boutique.avisGoogle} target="_blank" rel="noopener">Laisser un avis Google</a>
-    </div>
+  <section class="cadre avis">
+    <h2>Elles sont passées nous voir</h2>
     <div class="avis__grille">
-      {avis.map((a) => (
-        <figure>
-          <blockquote>{a.texte}</blockquote>
-          <figcaption>{a.auteur}</figcaption>
-        </figure>
-      ))}
+      {avis.map((a) => <figure><blockquote>« {a.texte} »</blockquote><figcaption>{a.auteur}, avis Google</figcaption></figure>)}
     </div>
   </section>
 
-  <!-- INFOS PRATIQUES -->
-  <section id="venir" class="infos">
-    <div class="infos__bloc">
-      <h2>Venir en boutique</h2>
-      <address>{boutique.adresse}<br />{boutique.ville}</address>
-      <a class="filet" href={boutique.itineraire} target="_blank" rel="noopener">Itinéraire</a>
-    </div>
-    <div class="infos__bloc">
-      <h2>Horaires</h2>
-      <dl>
-        {horaires.map((h) => (<><dt>{h.jour}</dt><dd>{h.heures}</dd></>))}
-      </dl>
-      <p class="infos__natacha">Et les horaires de Natacha, bien plus étendus : le midi, le soir, le lundi matin, sur rendez-vous.</p>
-    </div>
-    <div class="infos__bloc">
-      <h2>Nous contacter</h2>
-      <p><a href={boutique.telephoneLien}>{boutique.telephone}</a><br /><a href={`mailto:${boutique.email}`}>{boutique.email}</a></p>
-      <a class="filet filet--plein" href={boutique.telephoneLien}>Appeler la boutique</a>
+  <section id="suivre" class="suivre">
+    <div class="cadre">
+      <div class="suivre__texte">
+        <h2>Chez nous, la cabine est plus grande</h2>
+        <p class="grand">Essayage express devant le Duomo de Milan. Pour la suite de nos coulisses et les nouveautés, suivez-nous.</p>
+        <div class="boutons">
+          <a class="btn suivre__noir" href={boutique.instagram} target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn--filet" href={boutique.facebook} target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div class="suivre__video"><Video nom="duomo" titre="Essayage express devant le Duomo de Milan" /></div>
     </div>
   </section>
+
+  <section id="venir" class="venir sombre">
+    <div class="cadre">
+      <div class="venir__bloc">
+        <h2>Poussez la porte</h2>
+        <address>{boutique.adresse}<br />{boutique.codePostal} {boutique.ville}</address>
+        <p>En voiture, garez-vous au parking Kléber, rue du Général Kléber, à deux pas de la boutique.</p>
+        <div class="boutons">
+          <a class="btn btn--blanc" href={boutique.itineraire} target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn btn--filet" href={boutique.telephoneLien}>{boutique.telephone}</a>
+        </div>
+      </div>
+      <div class="venir__bloc">
+        <dl>{horaires.map((h) => <><dt>{h.jour}</dt><dd>{h.heures.map((x, i) => <>{i > 0 && <br />}{x}</>)}</dd></>)}</dl>
+        <p>Et puis il y a les horaires de Natacha, bien plus étendus ! Appelez-nous, nous ouvrons aussi sur rendez-vous.</p>
+        <p>Un cadeau à faire ? Demandez la carte cadeau woman en boutique.</p>
+      </div>
+    </div>
+  </section>
+
+  <Questions slot="flottant" />
 </Base>
 
+<script>
+  // Bandeau des soldes : visible entre l'annonce et la fin, avec le bon texte.
+  const s = document.querySelector<HTMLElement>('.soldes')!;
+  const jour = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+  s.hidden = jour < s.dataset.annonce! || jour > s.dataset.fin!;
+  const commence = jour >= s.dataset.debut!;
+  s.querySelector<HTMLElement>('[data-avant]')!.hidden = commence;
+  s.querySelector<HTMLElement>('[data-pendant]')!.hidden = !commence;
+</script>
+
 <style>
-  h2 { font-family: var(--titre); font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.05; }
+  .belfort { padding-bottom: 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 36px 64px; }
+  .belfort__texte { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: start; gap: 22px; }
+  .belfort__videos { flex: 1.7 1 560px; min-width: 0; max-width: 100%; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .belfort figure { flex: 1 0 min(74vw, 270px); max-width: 420px; margin: 0; scroll-snap-align: start; }
+  .belfort figcaption { padding-top: 12px; }
 
-  /* Boutons en simple filet */
-  .filet {
-    display: inline-block; padding: 0.55rem 1.6rem; border: 1px solid var(--encre); color: var(--encre);
-    font-family: var(--titre); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
-    transition: background 0.2s, color 0.2s;
-  }
-  .filet:hover { background: var(--encre); color: #fff; }
-  .filet--blanc { border-color: #fff; color: #fff; }
-  .filet--blanc:hover { background: #fff; color: var(--encre); }
-  .filet--plein { background: var(--encre); color: #fff; }
-  .filet--plein:hover { background: #fff; color: var(--encre); }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; margin-top: 1.6rem; }
+  .semaine { padding-bottom: 88px; }
+  .semaine__grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(44%, 240px), 1fr)); gap: 32px 16px; }
+  .semaine article { display: flex; flex-direction: column; gap: 14px; }
+  .semaine img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  .semaine .btn { margin-top: auto; min-height: 48px; padding: 0 12px; }
 
-  /* OUVERTURE */
-  .ouverture { position: relative; height: min(calc(100svh - 110px), 860px); min-height: 480px; overflow: hidden; color: #fff; }
-  .ouverture img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-  .ouverture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / 0.45)); }
-  .ouverture__texte { position: absolute; inset: auto 1rem clamp(2.5rem, 7vh, 5rem); z-index: 1; text-align: center; }
-  .ouverture .ouverture__titre {
-    font-family: var(--titre); font-weight: 700; text-transform: uppercase; letter-spacing: 0.005em;
-    font-size: clamp(2.2rem, 5.6vw, 4.8rem); line-height: 1; text-shadow: 0 2px 24px rgb(0 0 0 / 0.25);
-  }
-  .ouverture__texte > p { margin: 0.6rem 0 0; font-family: var(--titre); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .soldes { background: var(--encre); color: #fff; }
+  .soldes .cadre { padding-block: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+  .soldes h2 { font-size: clamp(28px, 3.4vw, 42px); margin-bottom: 10px; }
 
-  /* TUILES PHOTO */
-  .duo, .quatre, .cinq { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 4px; }
-  .quatre { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 4px; }
-  .cinq { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .tuile { position: relative; overflow: hidden; aspect-ratio: 3 / 4; }
-  .tuile--grande { aspect-ratio: 4 / 5; }
-  .cinq .tuile { aspect-ratio: 2 / 3; }
-  .tuile img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform 1s ease; }
-  .tuile:hover img { transform: scale(1.03); }
-  .tuile::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.4)); pointer-events: none; }
-  .tuile__legende { position: absolute; left: clamp(0.8rem, 2vw, 1.6rem); bottom: clamp(0.8rem, 2vw, 1.6rem); z-index: 1; color: #fff; }
-  .tuile__legende h2 { font-size: clamp(1.1rem, 2vw, 1.9rem); margin-bottom: 0.9rem; }
-  .quatre .tuile__legende h2 { font-size: clamp(0.95rem, 1.4vw, 1.25rem); margin: 0; }
-  .tuile__legende--petite { font-family: var(--titre); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .after { background: var(--encre); color: #fff; }
+  .after__cadre { max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: stretch; }
+  .after img { flex: 1 1 340px; min-width: 0; width: 100%; height: clamp(400px, 52vw, 660px); object-fit: cover; object-position: 50% 25%; }
+  .after__texte { flex: 1 1 340px; min-width: 0; padding: clamp(40px, 5vw, 72px) 24px clamp(48px, 5vw, 72px) clamp(24px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; align-items: start; gap: 22px; }
+  .after__prix { font: 400 28px/1.3 var(--titre); }
 
-  /* LIGNE DE TITRE */
-  .ligne-titre {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem;
-    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2.5rem) 1.2rem;
-  }
-  .ligne-titre h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
-  .ligne-titre p { margin: 0; max-width: 36rem; color: var(--gris); }
-
-  /* 8 SECONDES */
-  .bandeau-texte { text-align: center; padding: clamp(4.5rem, 10vw, 8rem) 1.25rem; border-bottom: 1px solid #e6e1df; }
-  .sur { margin: 0 0 0.8rem; font-family: var(--titre); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gris); }
-  .bandeau-texte h2 { font-size: clamp(2.4rem, 7vw, 6rem); line-height: 0.95; }
-  .bandeau-texte > p:not(.sur) { max-width: 34rem; margin: 1.4rem auto 2rem; font-size: 1.1rem; }
-
-  /* LA BOUTIQUE */
-  .boutique { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-  .boutique__photo { aspect-ratio: 4 / 5; max-height: 88vh; width: 100%; overflow: hidden; }
-  .boutique__photo img { width: 100%; height: 100%; object-fit: cover; }
-  .boutique__texte { padding: clamp(2.5rem, 6vw, 6rem); max-width: 40rem; }
-  .boutique__texte h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); margin-bottom: 1.6rem; }
-  .boutique__texte p:not(.sur) { font-size: 1.08rem; line-height: 1.7; }
-  .boutique blockquote { margin: 2rem 0 0; padding-left: 1.2rem; border-left: 2px solid var(--encre); font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.3; }
-  .boutique cite { display: block; margin-top: 0.7rem; font-family: var(--titre); font-style: normal; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-
-  /* AVIS */
-  .avis { background: #f6f4f2; padding-bottom: clamp(3rem, 6vw, 5rem); }
-  .avis__grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; padding: 1.6rem clamp(1rem, 3vw, 2.5rem) 0; }
+  .avis { padding-block: 88px; }
+  .avis h2 { margin-bottom: 36px; }
+  .avis__grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 36px 48px; }
   .avis figure { margin: 0; }
-  .avis blockquote { margin: 0; font-size: 1rem; line-height: 1.6; }
-  .avis figcaption { margin-top: 0.9rem; font-family: var(--titre); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .avis blockquote { margin: 0 0 12px; font: 400 21px/1.55 var(--titre); }
+  .avis figcaption { color: var(--gris); }
 
-  /* INFOS PRATIQUES */
-  .infos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: var(--max); margin: 0 auto; padding: clamp(3.5rem, 7vw, 6rem) 1.25rem; }
-  .infos__bloc { padding: 0 clamp(1rem, 3vw, 2.5rem); border-left: 1px solid #ddd6d3; }
-  .infos__bloc:first-child { border-left: 0; }
-  .infos h2 { font-size: 1rem; letter-spacing: 0.04em; margin-bottom: 1.2rem; }
-  .infos address, .infos p { font-style: normal; margin: 0 0 1.4rem; }
-  .infos dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.2rem; margin: 0 0 1rem; }
-  .infos dt { font-weight: 500; }
-  .infos dd { margin: 0; }
-  .infos__natacha { font-family: var(--serif); font-style: italic; font-size: 1.1rem; }
-  .infos a:not(.filet) { text-decoration: none; }
-  .infos a:not(.filet):hover { text-decoration: underline; }
+  .suivre { background: var(--sauge); }
+  .suivre .cadre { padding-block: 80px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 36px 72px; }
+  .suivre__texte { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: start; gap: 22px; }
+  .suivre__noir { background: var(--encre); border-color: var(--encre); }
+  .suivre__video { flex: 1 1 300px; max-width: 400px; min-width: 0; margin: 0 auto; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 12px; }
 
-  @media (max-width: 900px) {
-    .quatre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .cinq { grid-template-columns: repeat(5, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .cinq .tuile { scroll-snap-align: start; }
-    .avis__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 700px) {
-    .duo, .boutique, .infos { grid-template-columns: minmax(0, 1fr); }
-    .infos__bloc { border-left: 0; border-top: 1px solid #ddd6d3; padding: 2rem 0 0; margin-top: 2rem; }
-    .infos__bloc:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
-    .avis__grille { grid-template-columns: minmax(0, 1fr); }
-    .actions { gap: 0.8rem; }
-  }
+  .venir { background: var(--sapin); color: #fff; }
+  .venir .cadre { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 48px 72px; }
+  .venir__bloc { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .venir address { font-style: normal; font-size: 21px; }
+  .venir p { max-width: 32em; }
+  .venir dl { margin: 0 0 4px; display: grid; grid-template-columns: auto 1fr; gap: 12px 32px; font-size: 20px; }
+  .venir dd { margin: 0; }
 </style>

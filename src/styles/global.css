@@ -1,100 +1,48 @@
-@import '@fontsource/bodoni-moda/latin-400.css';
-@import '@fontsource/bodoni-moda/latin-400-italic.css';
-@import '@fontsource/bodoni-moda/latin-600.css';
+@import '@fontsource/libre-baskerville/latin-400.css';
 @import '@fontsource-variable/jost';
-@import '@fontsource-variable/red-hat-display';
 
+/* Charte de la page d'accueil dessinée par Natacha (décembre 2026) */
 :root {
-  /* Palette tirée de l'Instagram de Natacha : rose du logo, bordeaux de Noël, fuchsia des citations */
-  --rose: #f6dfdf;
-  --rose-pale: #fbf0ee;
-  --creme: #ffffff;
-  --bordeaux: #5e0f22;
-  --fuchsia: #c8137a;
-  --fuchsia-vif: #ff4fa3;
-  --rose-vif: #f7a8c4;
-  --encre: #111111;
-  --gris: #5f5a58;
-  --titre: 'Red Hat Display Variable', 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Bodoni Moda', 'Didot', Georgia, serif;
-  --sans: 'Jost Variable', 'Jost', system-ui, sans-serif;
-  --max: 1240px;
+  --encre: #171717;
+  --sapin: #1d2a1a;
+  --sauge: #eef1ec;
+  --gris: #4d524b;
+  --trait: #9aa096;
+  --titre: 'Libre Baskerville', Baskerville, Georgia, serif;
+  --sans: 'Jost Variable', Jost, 'Helvetica Neue', Arial, sans-serif;
+  --max: 1200px;
 }
-
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; scroll-padding-top: 110px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (max-width: 860px) { html { scroll-padding-top: 150px; } }
-
-body {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--encre);
-  background: var(--creme);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Le bandeau incliné dépasse volontairement : on le coupe ici plutôt que sur body */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--encre); font: 400 18px/1.55 var(--sans); }
 main { overflow-x: clip; }
-
-img { display: block; max-width: 100%; height: auto; }
+img, video { display: block; max-width: 100%; }
 a { color: inherit; }
+a:hover { color: #3d5236; }
+h1, h2, h3 { margin: 0; font-family: var(--titre); font-weight: 400; text-wrap: balance; }
+h1, .t1 { font-size: clamp(34px, 4.3vw, 54px); line-height: 1.16; }
+h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.2; }
+h3 { font-size: 21px; line-height: 1.35; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
+:focus-visible { outline: 3px solid #6f8f63; outline-offset: 2px; }
+[hidden] { display: none !important; }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
+.cadre { max-width: var(--max); margin-inline: auto; padding-inline: 24px; }
+.tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 48px; margin-bottom: 28px; }
+.tete p { max-width: 30em; }
+.grand { font-size: 20px; max-width: 30em; }
 
-.wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 0 28px; border: 1px solid var(--sapin); background: var(--sapin); color: #fff; font-weight: 600; text-decoration: none; }
+.btn:hover { background: #2f4429; border-color: #2f4429; color: #fff; }
+.btn--blanc { background: #fff; border-color: #fff; color: var(--encre); }
+.btn--blanc:hover { background: var(--sauge); border-color: var(--sauge); color: var(--encre); }
+.btn--filet { background: transparent; border-color: currentColor; color: inherit; font-weight: 500; }
+.btn--filet:hover { background: var(--encre); border-color: var(--encre); color: #fff; }
+.sombre .btn--filet:hover { background: #fff; border-color: #fff; color: var(--encre); }
 
-.kicker {
-  font-family: var(--sans);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--bordeaux);
-}
+.evitement { position: absolute; left: -9999px; }
+.evitement:focus { left: 12px; top: 12px; z-index: 50; background: #fff; padding: 10px 16px; }
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; }
 
-h1, h2, h3 { text-wrap: balance; }
-.kicker--clair { color: var(--rose-vif); }
-
-.citation { font-family: var(--serif); font-style: italic; color: var(--fuchsia); }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 1em 1.7em;
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 1px solid var(--encre);
-  background: var(--encre);
-  color: var(--creme);
-  transition: background 0.25s, color 0.25s, border-color 0.25s;
-}
-.btn:hover { background: var(--bordeaux); border-color: var(--bordeaux); }
-.btn--clair { background: transparent; color: var(--encre); }
-.btn--clair:hover { background: var(--encre); color: var(--creme); border-color: var(--encre); }
-.btn--fuchsia { background: var(--fuchsia); border-color: var(--fuchsia); color: #fff; }
-.btn--fuchsia:hover { background: var(--fuchsia-vif); border-color: var(--fuchsia-vif); }
-.btn--contour { background: transparent; border-color: currentColor; color: inherit; }
-.btn--contour:hover { background: var(--creme); color: var(--bordeaux); border-color: var(--creme); }
-.btn--bordeaux { background: var(--bordeaux); border-color: var(--bordeaux); color: #fff; }
-.btn--bordeaux:hover { background: var(--encre); border-color: var(--encre); }
-.btn--sombre { background: var(--encre); border-color: var(--encre); color: var(--creme); }
-.btn:active { transform: scale(0.97); }
-
-:focus-visible { outline: 2px solid var(--fuchsia); outline-offset: 3px; }
-
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

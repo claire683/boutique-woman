@@ -1,4 +1,5 @@
 node_modules/
 dist/
 .astro/
-public/images/
+.wrangler/
+.dev.vars

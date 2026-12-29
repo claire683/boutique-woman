@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { lien } from '../data/site';
+---
+<Base titre="Page introuvable | woman, Belfort" description="Cette page n’existe plus." indexer={false}>
+  <section class="cadre perdue">
+    <h1>Cette page n’est plus en rayon</h1>
+    <p class="grand">Tout ce qui se passe en boutique est sur la page d’accueil.</p>
+    <a class="btn" href={lien('/')}>Retour à l’accueil</a>
+  </section>
+</Base>
+<style>.perdue { padding-block: 60px 120px; display: flex; flex-direction: column; align-items: start; gap: 22px; }</style>

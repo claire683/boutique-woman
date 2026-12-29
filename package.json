@@ -7,15 +7,17 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "images": "node scripts/rapatrier-images.mjs",
-    "detourer": "node scripts/detourer.mjs",
-    "ia": "node scripts/rapatrier-ia.mjs"
+    "apercu": "astro build && wrangler dev",
+    "publier": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/jost": "^5.3.0",
-    "@fontsource-variable/red-hat-display": "^5.3.0",
-    "@fontsource/bodoni-moda": "^5.3.0",
+    "@fontsource/libre-baskerville": "^6.0.1",
     "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "wrangler": "^4.177.0"
   }
 }
