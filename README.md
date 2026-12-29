@@ -8,7 +8,7 @@ Le design et les textes viennent de la page d'accueil conçue par Natacha en dé
 
 - `npm install`, puis `npm run dev` : aperçu sur http://localhost:4321 (sans l'envoi du formulaire)
 - `npm run apercu` : aperçu complet, formulaire compris (les mails sont simulés)
-- Mise en ligne : chaque envoi sur la branche de production est construit et publié par Cloudflare Pages
+- Mise en ligne : chaque envoi sur la branche `refonte-design-natacha` est construit et publié par Cloudflare (projet Pages `boutique-woman` et service `boutique-woman-courrier`). La branche `main` garde la version d'essai de novembre sur GitHub Pages : ne pas y envoyer la refonte
 - `npm run publier:courrier` : publie le service qui envoie les mails du formulaire
 
 ## Modifier le contenu
@@ -22,11 +22,11 @@ Le bandeau des soldes change tout seul selon les dates indiquées. Le statut « 
 `functions/api/essayage.js` transmet la demande à `courrier/index.js`, qui l'envoie par mail sans rien enregistrer. Réglages dans `courrier/wrangler.jsonc` :
 
 - `EXPEDITEUR` : une adresse d'un domaine géré par Cloudflare Email Routing
-- `DESTINATAIRE` : doit être une adresse vérifiée dans Cloudflare. Claire pendant les essais, `contact@boutique-woman.fr` à la mise en ligne.
+- `DESTINATAIRE` : doit être une adresse vérifiée dans Cloudflare. Claire pour l'instant : `contact@boutique-woman.fr` n'existe pas chez OVH (ni boîte ni redirection, vérifié le 29/12/2026).
 
 ## Avant la bascule du domaine
 
-1. Accord de Natacha.
-2. Vraie demande d'essayage reçue sur `contact@boutique-woman.fr`.
+1. Accord de Natacha (confirmé par Claire le 29/12/2026).
+2. Vraie demande d'essayage reçue par le destinataire.
 3. Seul `www` pointe vers Cloudflare (CNAME chez OVH). Serveurs DNS, DNSSEC et mails ne changent pas.
 4. WordPress conservé tel quel pour pouvoir revenir en arrière.
