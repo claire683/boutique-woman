@@ -1,5 +1,5 @@
-// Le site est statique ; ce Worker ne traite que la demande d'essayage :
-// il la vérifie, l'envoie par e-mail à la boutique et n'en garde aucune trace.
+// Service de courrier du site : il vérifie la demande d'essayage, l'envoie par e-mail
+// à la boutique et n'en garde aucune trace. Appelé par functions/api/essayage.js.
 import { EmailMessage } from 'cloudflare:email';
 
 const LIBELLES = {
@@ -60,9 +60,4 @@ async function essayage(request, env) {
   return json(200, { ok: true });
 }
 
-export default {
-  fetch(request, env) {
-    if (new URL(request.url).pathname.replace(/\/$/, '') === '/api/essayage') return essayage(request, env);
-    return env.ASSETS.fetch(request);
-  },
-};
+export default { fetch: essayage };

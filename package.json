@@ -7,8 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "apercu": "astro build && wrangler dev",
-    "publier": "astro build && wrangler deploy"
+    "apercu": "astro build && wrangler pages dev -c wrangler.jsonc -c courrier/wrangler.jsonc",
+    "publier:courrier": "wrangler deploy -c courrier/wrangler.jsonc"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

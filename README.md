@@ -8,7 +8,8 @@ Le design et les textes viennent de la page d'accueil conçue par Natacha en dé
 
 - `npm install`, puis `npm run dev` : aperçu sur http://localhost:4321 (sans l'envoi du formulaire)
 - `npm run apercu` : aperçu complet, formulaire compris (les mails sont simulés)
-- `npm run publier` : compile et publie sur Cloudflare
+- Mise en ligne : chaque envoi sur la branche de production est construit et publié par Cloudflare Pages
+- `npm run publier:courrier` : publie le service qui envoie les mails du formulaire
 
 ## Modifier le contenu
 
@@ -18,7 +19,7 @@ Le bandeau des soldes change tout seul selon les dates indiquées. Le statut « 
 
 ## Formulaire d'essayage
 
-`worker/index.js` reçoit la demande et l'envoie par mail, sans rien enregistrer. Réglages dans `wrangler.jsonc` :
+`functions/api/essayage.js` transmet la demande à `courrier/index.js`, qui l'envoie par mail sans rien enregistrer. Réglages dans `courrier/wrangler.jsonc` :
 
 - `EXPEDITEUR` : une adresse d'un domaine géré par Cloudflare Email Routing
 - `DESTINATAIRE` : doit être une adresse vérifiée dans Cloudflare. Claire pendant les essais, `contact@boutique-woman.fr` à la mise en ligne.

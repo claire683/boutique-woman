@@ -8,5 +8,8 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-https://:nom.:compte.workers.dev/*
+https://:projet.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:projet.pages.dev/*
   X-Robots-Tag: noindex

@@ -1,16 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "boutique-woman",
-  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
-  // Pas de journaux : les demandes d'essayage ne doivent être écrites nulle part.
-  "observability": { "enabled": false },
-  "send_email": [{ "name": "MAIL" }],
-  "vars": {
-    "EXPEDITEUR": "woman@ebdcm.link",
-    // Pendant les essais : Claire. À la mise en ligne : contact@boutique-woman.fr,
-    // une fois cette adresse vérifiée dans Cloudflare (Email Routing > Adresses de destination).
-    "DESTINATAIRE": "claire@enbasdechezmoi.fr"
-  }
+  "pages_build_output_dir": "./dist",
+  "services": [{ "binding": "COURRIER", "service": "boutique-woman-courrier" }]
 }
