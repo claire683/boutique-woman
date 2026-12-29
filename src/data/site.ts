@@ -21,7 +21,6 @@ export const boutique = {
 
 export const navigation = [
   { ancre: 'semaine', texte: 'Cette semaine' },
-  { ancre: 'defile', texte: 'Le défilé' },
   { ancre: 'rendez-vous', texte: 'L’essayage' },
   { ancre: 'after', texte: 'L’after' },
   { ancre: 'venir', texte: 'Venir' },
@@ -62,32 +61,6 @@ export const semaineEnBoutique = [
   { nom: 'Le tailleur pantalon gris et marine', photo: photo('piece-2.webp'), cadrage: '50% 50%', alt: 'Femme brune en tailleur pantalon gris et marine, manteau sur l’épaule' },
   { nom: 'Le blazer vert émeraude', photo: photo('piece-3.webp'), cadrage: '50% 60%', alt: 'Femme souriante en blazer vert émeraude et pantalon noir, grand sac kaki à la main' },
   { nom: 'Le sac en tweed', photo: photo('piece-4.webp'), cadrage: '50% 50%', alt: 'Sac en tweed gris à chaîne porté sur un manteau rouge' },
-];
-
-// « Pièce par pièce » : une tenue réellement portée. Positions en % de la photo.
-export const look = {
-  photo: { src: photo('look/photo.webp'), alt: 'Une femme de Belfort porte une veste courte marine, un pantalon flare, une pochette blanche et des escarpins bleus devant une porte en bois' },
-  gros: { src: photo('look/gros.webp'), alt: 'Gros plan sur la veste à surpiqûres et la pochette blanche' },
-  detail: { src: photo('look/detail.webp'), alt: 'Détail des escarpins bleus en daim' },
-  pieces: [
-    { id: 'veste', nom: 'Veste courte à surpiqûres', x: 68, y: 29 },
-    { id: 'top', nom: 'Top blanc', x: 59, y: 34 },
-    { id: 'pochette', nom: 'Pochette blanche', x: 63, y: 51 },
-    { id: 'pantalon', nom: 'Pantalon flare marine', x: 71, y: 74 },
-    { id: 'escarpins', nom: 'Escarpins en daim', x: 64, y: 96 },
-  ],
-};
-
-// Le défilé de la saison : silhouettes détourées et pièces de la séance « Bonjour woman »
-const silhouette = (n: string) => photo(`defile/look-${n}.webp`);
-const piece = (n: string) => photo(`defile/piece-${n}.webp`);
-export const defile = [
-  { nom: 'Le tailleur pied-de-poule', silhouette: silhouette('51-6'), pieces: [{ nom: 'Cabas logo', photo: piece('51-7') }, { nom: 'Besace en daim', photo: piece('51-1') }, { nom: 'Bottines en daim', photo: piece('51-8') }] },
-  { nom: 'La petite robe noire', silhouette: silhouette('53-5'), pieces: [{ nom: 'Sac pailleté', photo: piece('53-6') }, { nom: 'Escarpins pailletés', photo: piece('53-7') }] },
-  { nom: 'Le pull rouge', silhouette: silhouette('53-2'), pieces: [{ nom: 'Bottines rouges', photo: piece('53-4') }, { nom: 'Sac porté épaule', photo: piece('53-3') }] },
-  { nom: 'Le bleu nuit', silhouette: silhouette('54-3'), pieces: [{ nom: 'Sac matelassé marine', photo: piece('54-2') }, { nom: 'Escarpins en daim bleu', photo: piece('54-1') }] },
-  { nom: 'Le blanc d’hiver', silhouette: silhouette('52'), pieces: [{ nom: 'Sac en fourrure', photo: piece('52-5') }, { nom: 'Escarpins nude', photo: piece('53-1') }] },
-  { nom: 'Fleurs et fourrure', silhouette: silhouette('50-1'), pieces: [{ nom: 'Pochette en fourrure', photo: piece('50-3') }, { nom: 'Bottines western', photo: piece('52-1') }] },
 ];
 
 export const avis = [
