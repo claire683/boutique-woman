@@ -1,5 +1,8 @@
 // Toutes les informations de la boutique au même endroit.
-// Pour changer un horaire, un texte ou une photo : c'est ici.
+// Pour changer un texte ou une photo : c'est ici. Exceptions : « Cette semaine en boutique », les horaires
+// et les fermetures vivent dans src/contenu/*.json, que Natacha modifie depuis son Atelier (ebdcm.link).
+import semaineJson from '../contenu/semaine.json';
+import horairesJson from '../contenu/horaires.json';
 
 /** Préfixe les liens internes avec le dossier du site (utile si le site n'est pas à la racine) */
 export const lien = (chemin: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + chemin;
@@ -26,20 +29,31 @@ export const navigation = [
   { ancre: 'venir', texte: 'Venir' },
 ];
 
-export const horaires = [
-  { jour: 'Lundi', heures: ['14h à 19h'] },
-  { jour: 'Mardi au samedi', heures: ['10h à 12h30', '14h à 19h'] },
-  { jour: 'Dimanche', heures: ['Fermé'] },
-];
+// Horaires : tirés de src/contenu/horaires.json (« 14:00 », du dimanche au samedi).
+type Plage = string[];
+const semaineType = horairesJson.semaine as Plage[][];
+const enMinutes = (p: Plage[]) => p.map((x) => x.map((h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3))));
+const heure = (h: string) => `${Number(h.slice(0, 2))}h${h.slice(3) === '00' ? '' : h.slice(3)}`;
+const nomsJours = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 
 // Pour la pastille « Ouvert jusqu'à » : par jour (0 = dimanche), en minutes depuis minuit.
-const semaine = [[600, 750], [840, 1140]];
-export const ouvertures: Record<number, number[][]> = { 0: [], 1: [[840, 1140]], 2: semaine, 3: semaine, 4: semaine, 5: semaine, 6: semaine };
-// Journées particulières : date au format AAAA-MM-JJ, [] = fermé.
-export const exceptions: Record<string, number[][]> = {
-  '2026-12-31': [[600, 750], [840, 1020]],
-  '2027-01-01': [],
-};
+export const ouvertures: Record<number, number[][]> = Object.fromEntries(semaineType.map((p, i) => [i, enMinutes(p)]));
+
+// Tableau « Venir » : du lundi au dimanche, les jours identiques qui se suivent sont regroupés.
+export const horaires = [1, 2, 3, 4, 5, 6, 0].reduce<{ de: number; a: number; heures: string[] }[]>((liste, j) => {
+  const heures = semaineType[j].length ? semaineType[j].map(([d, f]) => `${heure(d)} à ${heure(f)}`) : ['Fermé'];
+  const avant = liste.at(-1);
+  if (avant && avant.heures.join() === heures.join()) avant.a = j;
+  else liste.push({ de: j, a: j, heures });
+  return liste;
+}, []).map(({ de, a, heures }) => ({ jour: de === a ? nomsJours[de] : `${nomsJours[de]} ${(a || 7) - de === 1 ? 'et' : 'au'} ${nomsJours[a].toLowerCase()}`, heures }));
+
+// Journées particulières : date au format AAAA-MM-JJ, [] = fermé. Une fermeture du 1er au 15 donne une entrée par jour.
+export const exceptions: Record<string, number[][]> = Object.fromEntries((horairesJson.particuliers as { du: string; au: string; plages: Plage[] }[]).flatMap((x) => {
+  const jours: [string, number[][]][] = [];
+  for (let t = Date.parse(x.du); t <= Date.parse(x.au); t += 864e5) jours.push([new Date(t).toISOString().slice(0, 10), enMinutes(x.plages)]);
+  return jours;
+}));
 
 // Bandeau des soldes : il apparaît et disparaît seul. Avant le début, il annonce ; pendant, il invite à venir.
 export const soldes = { annonce: '2026-12-28', debut: '2027-01-06', fin: '2027-02-09', titre: 'Soldes d’hiver', dateLisible: 'mercredi 6 janvier' };
@@ -56,12 +70,8 @@ export const stories = [
 export const storyOuvert = { src: photo('ouvert.webp'), alt: 'C’est ouvert aujourd’hui chez woman' };
 
 // « Cette semaine en boutique » : les coups de cœur de Natacha
-export const semaineEnBoutique = [
-  { nom: 'Le manteau rouge', photo: photo('piece-1.webp'), cadrage: '50% 60%', alt: 'Femme souriante en long manteau rouge, écharpe rouge et bottes noires' },
-  { nom: 'Le tailleur pantalon gris et marine', photo: photo('piece-2.webp'), cadrage: '50% 50%', alt: 'Femme brune en tailleur pantalon gris et marine, manteau sur l’épaule' },
-  { nom: 'Le blazer vert émeraude', photo: photo('piece-3.webp'), cadrage: '50% 60%', alt: 'Femme souriante en blazer vert émeraude et pantalon noir, grand sac kaki à la main' },
-  { nom: 'Le sac en tweed', photo: photo('piece-4.webp'), cadrage: '50% 50%', alt: 'Sac en tweed gris à chaîne porté sur un manteau rouge' },
-];
+const cadrages: Record<string, string> = { haut: '50% 0%', centre: '50% 50%', bas: '50% 100%' };
+export const semaineEnBoutique = semaineJson.pieces.map((p) => ({ nom: p.nom, photo: photo(p.photo), cadrage: cadrages[p.cadrage] ?? cadrages.centre, alt: p.alt }));
 
 export const avis = [
   { texte: 'La gérante est disponible, accueillante et de très bon conseil.', auteur: 'Emilie' },

@@ -1,0 +1,28 @@
+{
+  "pieces": [
+    {
+      "nom": "Le manteau rouge",
+      "photo": "piece-1.webp",
+      "cadrage": "centre",
+      "alt": "Femme souriante en long manteau rouge, écharpe rouge et bottes noires"
+    },
+    {
+      "nom": "Le tailleur pantalon gris et marine",
+      "photo": "piece-2.webp",
+      "cadrage": "centre",
+      "alt": "Femme brune en tailleur pantalon gris et marine, manteau sur l’épaule"
+    },
+    {
+      "nom": "Le blazer vert émeraude",
+      "photo": "piece-3.webp",
+      "cadrage": "centre",
+      "alt": "Femme souriante en blazer vert émeraude et pantalon noir, grand sac kaki à la main"
+    },
+    {
+      "nom": "Le sac en tweed",
+      "photo": "piece-4.webp",
+      "cadrage": "centre",
+      "alt": "Sac en tweed gris à chaîne porté sur un manteau rouge"
+    }
+  ]
+}
