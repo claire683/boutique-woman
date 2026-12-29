@@ -28,5 +28,5 @@ Le bandeau des soldes change tout seul selon les dates indiquées. Le statut « 
 
 1. Accord de Natacha.
 2. Vraie demande d'essayage reçue sur `contact@boutique-woman.fr`.
-3. Enregistrements mail du domaine (MX, SPF, Brevo) recopiés à l'identique, DNSSEC coupé chez OVH au moins 48 h avant le changement de serveurs DNS.
+3. Seul `www` pointe vers Cloudflare (CNAME chez OVH). Serveurs DNS, DNSSEC et mails ne changent pas.
 4. WordPress conservé tel quel pour pouvoir revenir en arrière.
