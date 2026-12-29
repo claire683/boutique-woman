@@ -22,7 +22,7 @@ Le bandeau des soldes change tout seul selon les dates indiquées. Le statut « 
 `functions/api/essayage.js` transmet la demande à `courrier/index.js`, qui l'envoie par mail sans rien enregistrer. Réglages dans `courrier/wrangler.jsonc` :
 
 - `EXPEDITEUR` : une adresse d'un domaine géré par Cloudflare Email Routing
-- `DESTINATAIRE` : doit être une adresse vérifiée dans Cloudflare. Claire pour l'instant : `contact@boutique-woman.fr` n'existe pas chez OVH (ni boîte ni redirection, vérifié le 29/12/2026).
+- `DESTINATAIRE` : doit être une adresse vérifiée dans Cloudflare. Claire pour l'instant. À remplacer par `contact@boutique-woman.fr`, redirection OVH active vers la boîte de Natacha (vérifié le 29/12/2026), dès que l'adresse est confirmée dans Cloudflare Email Routing.
 
 ## Avant la bascule du domaine
 
