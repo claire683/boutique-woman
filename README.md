@@ -2,7 +2,7 @@
 
 Site de Woman, boutique Liu Jo à Belfort. Astro, publié sur Cloudflare (site statique + un petit programme pour le formulaire). Aucun cookie, aucune mesure d'audience, aucune donnée enregistrée.
 
-Le design et les textes viennent de la page d'accueil conçue par Natacha en décembre 2026. La préparation d'essayage par étapes vient de la version Astro de novembre 2026. Le défilé, le look pièce par pièce et le portant dessiné ont été retirés à la demande de Claire (29/12/2026) : ils restent dans l'étiquette git `woman-avant-retrait-2026-12-29`.
+Le design et les textes viennent de la page d'accueil conçue par Natacha en décembre 2026. La préparation d'essayage par étapes vient de la version Astro de novembre 2026. Le défilé, le look pièce par pièce et le portant dessiné ont été retirés à la demande de Claire (29/12/2026) : ils restent dans le commit `bc3eb0c`.
 
 ## Commandes
 
